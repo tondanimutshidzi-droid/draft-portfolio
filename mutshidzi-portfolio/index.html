@@ -1,0 +1,722 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>Mutshidzi Nemavhulani — Website Designer</title>
+<meta name="description" content="Mutshidzi Nemavhulani is a website designer based in South Africa. I design and build websites that people remember — considered, fast and made to convert." />
+
+<meta name="color-scheme" content="dark light" />
+<meta name="theme-color" content="#05080F" id="themeColorMeta" />
+
+<meta property="og:type" content="website" />
+<meta property="og:title" content="Mutshidzi Nemavhulani — Website Designer" />
+<meta property="og:description" content="I design and build websites that people remember." />
+<!-- TODO: replace with your own social share image (1200×630) -->
+<meta property="og:image" content="assets/og-image.jpg" />
+
+<!-- Set the theme before first paint so there's no white flash. -->
+<script>
+(function(){
+  try{
+    var t = localStorage.getItem('mn-theme');
+    if(!t){ t = window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark'; }
+    document.documentElement.setAttribute('data-theme', t);
+  }catch(e){
+    document.documentElement.setAttribute('data-theme','dark');
+  }
+})();
+</script>
+
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700&family=Space+Grotesk:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+
+<link rel="stylesheet" href="css/style.css" />
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='%23050810'/><text y='68' x='50' text-anchor='middle' font-family='Archivo,sans-serif' font-size='46' font-weight='700' fill='%233B82F6'>MN</text></svg>" />
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png" />
+</head>
+
+<body>
+
+<a class="skip-link" href="#work">Skip to content</a>
+
+<!-- starfield -->
+<canvas class="stars" id="stars" aria-hidden="true"></canvas>
+
+<!-- scroll progress -->
+<div class="progress" aria-hidden="true"><span class="progress__bar" id="progressBar"></span></div>
+
+<!-- custom cursor (mouse-only, injected by CSS media query) -->
+<div class="cursor" id="cursor" aria-hidden="true"></div>
+<div class="cursor-dot" id="cursorDot" aria-hidden="true"></div>
+
+
+<!-- ============ HEADER ============ -->
+<header class="header" id="header">
+  <div class="shell header__inner">
+    <a href="#top" class="brand" data-cursor="link" aria-label="Mutshidzi Nemavhulani, home">
+      <span class="brand__mark">MN</span>
+      <span class="brand__name">Mutshidzi&nbsp;Nemavhulani<em>Website designer</em></span>
+    </a>
+
+    <nav class="nav glass" aria-label="Primary">
+      <a href="#work"     class="nav__link" data-cursor="link"><span>Work</span></a>
+      <a href="#services" class="nav__link" data-cursor="link"><span>Services</span></a>
+      <a href="#pricing"  class="nav__link" data-cursor="link"><span>Pricing</span></a>
+      <a href="#process"  class="nav__link" data-cursor="link"><span>Process</span></a>
+      <a href="#about"    class="nav__link" data-cursor="link"><span>About</span></a>
+    </nav>
+
+    <button class="icon-btn glass" id="themeToggle" type="button" aria-label="Switch to light mode" data-cursor="link">
+      <svg class="ico ico--moon" viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M20.5 14.6A8.5 8.5 0 0 1 9.4 3.5a8.5 8.5 0 1 0 11.1 11.1Z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/>
+      </svg>
+      <svg class="ico ico--sun" viewBox="0 0 24 24" aria-hidden="true">
+        <circle cx="12" cy="12" r="4.2" fill="none" stroke="currentColor" stroke-width="1.7"/>
+        <path d="M12 2.5v2.2M12 19.3v2.2M4.2 4.2l1.6 1.6M18.2 18.2l1.6 1.6M2.5 12h2.2M19.3 12h2.2M4.2 19.8l1.6-1.6M18.2 5.8l1.6-1.6" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>
+      </svg>
+    </button>
+
+    <a href="#contact" class="btn btn--sm btn--primary header__cta" data-cursor="link">
+      Start a project
+      <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 13 13 3M6 3h7v7" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </a>
+
+    <button class="burger glass" id="burger" aria-label="Open menu" aria-expanded="false" aria-controls="mobileMenu">
+      <span></span><span></span>
+    </button>
+  </div>
+</header>
+
+<!-- mobile menu -->
+<div class="menu" id="mobileMenu" inert>
+  <nav class="menu__nav" aria-label="Mobile">
+    <a href="#work"><span class="menu__idx">01</span> Work</a>
+    <a href="#services"><span class="menu__idx">02</span> Services</a>
+    <a href="#pricing"><span class="menu__idx">03</span> Pricing</a>
+    <a href="#process"><span class="menu__idx">04</span> Process</a>
+    <a href="#about"><span class="menu__idx">05</span> About</a>
+    <a href="#contact"><span class="menu__idx">06</span> Contact</a>
+  </nav>
+  <div class="menu__foot">
+    <a href="mailto:mutshidzinemavhulani@gmail.com">mutshidzinemavhulani@gmail.com</a>
+    <p>South Africa — working remotely</p>
+  </div>
+</div>
+
+
+<main id="top">
+
+<!-- ============ HERO ============ -->
+<section class="hero">
+  <div class="hero__bg" aria-hidden="true">
+    <div class="orb orb--1" data-parallax="0.03"></div>
+    <div class="orb orb--2" data-parallax="0.05"></div>
+    <div class="grid-lines"></div>
+  </div>
+
+  <div class="shell hero__inner">
+    <p class="pill glass reveal" data-reveal>
+      <span class="pill__dot"></span> Available for new projects
+    </p>
+
+    <h1 class="hero__title" data-split>
+      Websites designed to be remembered.
+    </h1>
+
+    <div class="hero__meta">
+      <p class="hero__lede reveal" data-reveal data-delay="1">
+        I'm <strong>Mutshidzi Nemavhulani</strong> — a website designer in South Africa.
+        I design and build sites end to end: the thinking, the type, the pixels, the code.
+        No templates, no committee, no handover gaps.
+      </p>
+
+      <div class="hero__actions reveal" data-reveal data-delay="2">
+        <a href="#contact" class="btn btn--primary" data-cursor="link">
+          Start a project
+          <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 13 13 3M6 3h7v7" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </a>
+        <a href="#work" class="btn btn--ghost glass" data-cursor="link">View work</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="hero__scroll" aria-hidden="true">
+    <span>Scroll</span>
+    <i></i>
+  </div>
+</section>
+
+
+<!-- ============ MARQUEE ============ -->
+<div class="marquee" aria-hidden="true">
+  <div class="marquee__track">
+    <span>Web design</span><i>◆</i><span>Front-end build</span><i>◆</i><span>Design systems</span><i>◆</i>
+    <span>Responsive layout</span><i>◆</i><span>Motion &amp; interaction</span><i>◆</i><span>Performance</span><i>◆</i>
+    <span>Web design</span><i>◆</i><span>Front-end build</span><i>◆</i><span>Design systems</span><i>◆</i>
+    <span>Responsive layout</span><i>◆</i><span>Motion &amp; interaction</span><i>◆</i><span>Performance</span><i>◆</i>
+  </div>
+</div>
+
+
+<!-- ============ PRINCIPLE ============ -->
+<section class="principle">
+  <div class="shell">
+    <p class="statement" data-split data-reveal>
+      Most websites look like the ones next to them. My job is to find the one true thing about
+      your business and build everything around it — so the site does the convincing before you do.
+    </p>
+  </div>
+</section>
+
+
+<!-- ============ WORK ============ -->
+<section class="section" id="work">
+  <div class="shell">
+    <div class="section__head reveal" data-reveal>
+      <span class="label">01 — Selected work</span>
+      <h2 class="section__title">Projects</h2>
+      <p class="section__note">
+        A small, deliberate selection. Every one of these was designed and built by me.
+      </p>
+    </div>
+
+    <!-- ─────────────────────────────────────────────────────────────
+         PROJECT CARDS — PLACEHOLDER CONTENT
+         These four clients are invented. Swap the name, category,
+         headline, quote, copy and tags below with your real projects.
+         Replace the <div class="mock"> block with
+         <img src="assets/project-01.jpg" alt="…" loading="lazy">
+         once you have real screenshots.
+    ────────────────────────────────────────────────────────────── -->
+    <ol class="projects">
+
+      <li class="project reveal" data-reveal>
+        <a class="project__link" href="#contact" data-cursor="view" aria-label="Northbound Coffee Roasters case study">
+          <div class="project__visual glass">
+            <div class="mock">
+              <div class="mock__bar"><i></i><i></i><i></i><span>northbound.co.za</span></div>
+              <div class="mock__body">
+                <div class="mock__hero"></div>
+                <div class="mock__row"><div></div><div></div><div></div></div>
+                <div class="mock__line w70"></div><div class="mock__line w40"></div>
+              </div>
+            </div>
+          </div>
+          <div class="project__info">
+            <div class="project__top">
+              <span class="project__idx">01</span>
+              <span class="project__cat">Northbound Coffee <em>· Retail &amp; craft</em></span>
+            </div>
+            <h3 class="project__title">Online shop</h3>
+            <p class="project__quote">“Sell the ritual, not the beans.”</p>
+            <p class="project__copy">
+              A small roastery selling into a crowded market. We cut the catalogue in half, put the
+              brew method up front and rebuilt checkout around repeat orders. Cart abandonment
+              fell; subscription sign-ups became the default path.
+            </p>
+            <ul class="tags"><li>E-commerce</li><li>Art direction</li><li>Build</li></ul>
+            <span class="project__cta">View case study
+              <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 13 13 3M6 3h7v7" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </span>
+          </div>
+        </a>
+      </li>
+
+      <li class="project project--flip reveal" data-reveal>
+        <a class="project__link" href="#contact" data-cursor="view" aria-label="Mokoena Studio case study">
+          <div class="project__visual glass">
+            <div class="mock">
+              <div class="mock__bar"><i></i><i></i><i></i><span>mokoena.studio</span></div>
+              <div class="mock__body">
+                <div class="mock__type"></div>
+                <div class="mock__split"><div class="mock__block"></div><div><div class="mock__line w90"></div><div class="mock__line w60"></div><div class="mock__line w75"></div></div></div>
+              </div>
+            </div>
+          </div>
+          <div class="project__info">
+            <div class="project__top">
+              <span class="project__idx">02</span>
+              <span class="project__cat">Mokoena Studio <em>· Architecture</em></span>
+            </div>
+            <h3 class="project__title">Portfolio site</h3>
+            <p class="project__quote">“Let the buildings talk. Get out of the way.”</p>
+            <p class="project__copy">
+              An architecture practice with beautiful work buried three clicks deep. Full-bleed
+              imagery, a typographic system with room to breathe, and project pages that read like
+              a proper document instead of a gallery.
+            </p>
+            <ul class="tags"><li>Identity</li><li>Web design</li><li>CMS</li></ul>
+            <span class="project__cta">View case study
+              <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 13 13 3M6 3h7v7" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </span>
+          </div>
+        </a>
+      </li>
+
+      <li class="project reveal" data-reveal>
+        <a class="project__link" href="#contact" data-cursor="view" aria-label="Vuka Fitness case study">
+          <div class="project__visual glass">
+            <div class="mock">
+              <div class="mock__bar"><i></i><i></i><i></i><span>vukafitness.app</span></div>
+              <div class="mock__body">
+                <div class="mock__stats"><div><b></b><span></span></div><div><b></b><span></span></div><div><b></b><span></span></div></div>
+                <div class="mock__chart"><i style="--h:38%"></i><i style="--h:62%"></i><i style="--h:44%"></i><i style="--h:88%"></i><i style="--h:57%"></i><i style="--h:72%"></i><i style="--h:96%"></i></div>
+              </div>
+            </div>
+          </div>
+          <div class="project__info">
+            <div class="project__top">
+              <span class="project__idx">03</span>
+              <span class="project__cat">Vuka Fitness <em>· Health &amp; wellness</em></span>
+            </div>
+            <h3 class="project__title">Marketing site &amp; booking</h3>
+            <p class="project__quote">“One button. Book the class.”</p>
+            <p class="project__copy">
+              Six studios, one booking flow, and a homepage that used to ask visitors to make
+              eleven decisions. Now it asks one. Timetable, trainer and location all fold into a
+              single path that works with one thumb.
+            </p>
+            <ul class="tags"><li>UX</li><li>Web design</li><li>Build</li></ul>
+            <span class="project__cta">View case study
+              <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 13 13 3M6 3h7v7" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </span>
+          </div>
+        </a>
+      </li>
+
+      <li class="project project--flip reveal" data-reveal>
+        <a class="project__link" href="#contact" data-cursor="view" aria-label="Sibanda Legal case study">
+          <div class="project__visual glass">
+            <div class="mock">
+              <div class="mock__bar"><i></i><i></i><i></i><span>sibandalegal.co.za</span></div>
+              <div class="mock__body">
+                <div class="mock__line w50 tall"></div>
+                <div class="mock__cards"><div></div><div></div><div></div><div></div></div>
+                <div class="mock__line w80"></div>
+              </div>
+            </div>
+          </div>
+          <div class="project__info">
+            <div class="project__top">
+              <span class="project__idx">04</span>
+              <span class="project__cat">Sibanda Legal <em>· Professional services</em></span>
+            </div>
+            <h3 class="project__title">Brand &amp; website</h3>
+            <p class="project__quote">“Serious, without being cold.”</p>
+            <p class="project__copy">
+              A boutique firm that read as either intimidating or generic, depending on the page.
+              We built a calmer voice, a clear practice-area structure, and made the enquiry form
+              feel like the start of a conversation rather than a form.
+            </p>
+            <ul class="tags"><li>Identity</li><li>Copy structure</li><li>Web design</li></ul>
+            <span class="project__cta">View case study
+              <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 13 13 3M6 3h7v7" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </span>
+          </div>
+        </a>
+      </li>
+
+    </ol>
+
+    <p class="work__more reveal" data-reveal>
+      More work available on request —
+      <a href="#contact" data-cursor="link">ask to see the full portfolio</a>.
+    </p>
+  </div>
+</section>
+
+
+<!-- ============ SERVICES ============ -->
+<section class="section section--alt" id="services">
+  <div class="shell">
+    <div class="section__head reveal" data-reveal>
+      <span class="label">02 — What I do</span>
+      <h2 class="section__title">Website design &amp; build</h2>
+      <p class="section__note">
+        One service, done properly, from first sketch to the day it goes live.
+      </p>
+    </div>
+
+    <div class="cards">
+      <article class="card glass reveal" data-reveal data-delay="0">
+        <span class="card__num">01</span>
+        <h3>Design</h3>
+        <p>
+          Structure before styling. I work out what the page has to say and in what order, then
+          design it — typography, layout, colour, imagery — until it looks like nobody else's.
+        </p>
+        <ul class="ticks">
+          <li>Sitemap &amp; page structure</li>
+          <li>Full visual design, every breakpoint</li>
+          <li>Type &amp; colour system you can reuse</li>
+        </ul>
+      </article>
+
+      <article class="card glass reveal" data-reveal data-delay="1">
+        <span class="card__num">02</span>
+        <h3>Build</h3>
+        <p>
+          I build what I design, so nothing gets lost in translation. Hand-written, fast,
+          responsive, and easy for you to update without calling me every week.
+        </p>
+        <ul class="ticks">
+          <li>Responsive front-end build</li>
+          <li>Motion &amp; interaction detail</li>
+          <li>CMS setup so you can edit content</li>
+        </ul>
+      </article>
+
+      <article class="card glass reveal" data-reveal data-delay="2">
+        <span class="card__num">03</span>
+        <h3>Launch &amp; after</h3>
+        <p>
+          Going live is the middle of the job, not the end. Speed, search basics, analytics, and
+          a proper handover — plus me on the other end of an email when something needs changing.
+        </p>
+        <ul class="ticks">
+          <li>Performance &amp; accessibility pass</li>
+          <li>SEO fundamentals &amp; analytics</li>
+          <li>Handover walkthrough + support</li>
+        </ul>
+      </article>
+    </div>
+  </div>
+</section>
+
+
+<!-- ============ PRICING ============ -->
+<section class="section section--alt" id="pricing">
+  <div class="shell">
+    <div class="section__head reveal" data-reveal>
+      <span class="label">03 — What it costs</span>
+      <h2 class="section__title">Plans</h2>
+      <p class="section__note">
+        You don't pay a lump sum upfront. The design, the build and everything it takes to keep
+        the site running are covered by one monthly fee — so you can start with a proper website
+        without finding R40 000 first.
+      </p>
+    </div>
+
+    <div class="plans">
+
+      <article class="plan glass reveal" data-reveal data-delay="0">
+        <header class="plan__head">
+          <span class="plan__num">01</span>
+          <h3>Live</h3>
+          <p class="plan__price"><b>R5 000</b><span>/ month</span></p>
+          <p class="plan__for">
+            For a business that needs one solid website online and doesn't expect it to change.
+          </p>
+        </header>
+
+        <ul class="ticks">
+          <li>One website, designed and built by me</li>
+          <li>Hosting, domain and SSL certificate handled</li>
+          <li>Daily backups, kept for 30 days</li>
+          <li>Uptime monitoring — I know it's down before you do</li>
+          <li>Security patches and platform updates</li>
+          <li>If the site itself breaks, I fix it</li>
+        </ul>
+        <ul class="ticks ticks--out">
+          <li>No content or design changes</li>
+        </ul>
+
+        <p class="plan__note">
+          Think of it as the site plus everything that keeps it standing. Once it's live, it stays
+          exactly as we built it.
+        </p>
+        <a href="#contact" class="btn btn--ghost glass plan__cta" data-cursor="link">Start with Live</a>
+      </article>
+
+      <article class="plan plan--featured glass reveal" data-reveal data-delay="1">
+        <span class="plan__badge">Most chosen</span>
+        <header class="plan__head">
+          <span class="plan__num">02</span>
+          <h3>Active</h3>
+          <p class="plan__price"><b>R7 500</b><span>/ month</span></p>
+          <p class="plan__for">
+            For a business whose website has to keep up — new prices, new photos, new offers.
+          </p>
+        </header>
+
+        <ul class="ticks">
+          <li>Everything in Live</li>
+          <li><b>Up to 4 hours of changes a month</b> — copy, images, prices, new sections</li>
+          <li>Bugs looked at within one working day</li>
+          <li>Monthly speed and search-basics check</li>
+          <li>A plain-English report on who's visiting and what they do</li>
+          <li>Unused hours roll over one month</li>
+        </ul>
+
+        <p class="plan__note">
+          You email me what needs changing, I do it. No quoting back and forth for every small
+          job, no waiting a week to fix a typo.
+        </p>
+        <a href="#contact" class="btn btn--primary plan__cta" data-cursor="link">
+          Start with Active
+          <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 13 13 3M6 3h7v7" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </a>
+      </article>
+
+      <article class="plan glass reveal" data-reveal data-delay="2">
+        <header class="plan__head">
+          <span class="plan__num">03</span>
+          <h3>Partner</h3>
+          <p class="plan__price"><b>R10 000</b><span>/ month</span></p>
+          <p class="plan__for">
+            For a business that's actually growing and wants the site to grow with it.
+          </p>
+        </header>
+
+        <ul class="ticks">
+          <li>Everything in Active</li>
+          <li><b>Up to 10 hours of changes a month</b></li>
+          <li>New pages and campaign landing pages on request</li>
+          <li>Anything broken gets looked at the same day</li>
+          <li>A proper review of the site every three months</li>
+          <li>First call on my schedule when something's urgent</li>
+        </ul>
+
+        <p class="plan__note">
+          Closer to having a designer on the team than hiring one for a job. Best if you're
+          running campaigns or adding services through the year.
+        </p>
+        <a href="#contact" class="btn btn--ghost glass plan__cta" data-cursor="link">Start with Partner</a>
+      </article>
+
+    </div>
+
+    <div class="plans__foot reveal" data-reveal>
+      <div>
+        <h4>Month to month</h4>
+        <p>No lock-in contract. Give me 30 days' notice and we stop — no penalty, no argument.</p>
+      </div>
+      <div>
+        <h4>The site is yours</h4>
+        <p>If you leave, I hand over the files and help you move it somewhere else.</p>
+      </div>
+      <div>
+        <h4>Anything bigger</h4>
+        <p>Shops, booking systems or something custom sit outside these plans. Ask me and I'll quote it.</p>
+      </div>
+      <div>
+        <h4>All prices in Rand</h4>
+        <p>What's listed is what you pay each month. No setup fee, no surprise invoice.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ============ PROCESS ============ -->
+<section class="section" id="process">
+  <div class="shell">
+    <div class="section__head reveal" data-reveal>
+      <span class="label">04 — How it goes</span>
+      <h2 class="section__title">Process</h2>
+      <p class="section__note">
+        Four steps. You always know where the project is and what happens next.
+      </p>
+    </div>
+
+    <ol class="steps" id="steps">
+      <span class="steps__rail" aria-hidden="true"><i id="stepsFill"></i></span>
+
+      <li class="step reveal" data-reveal>
+        <span class="step__num">01</span>
+        <div>
+          <h3>Discovery</h3>
+          <p>
+            A proper conversation. Who you're for, what you sell, what's currently getting in the
+            way. I come back with a written direction and the plan that fits — so you know your
+            monthly figure before anything starts.
+          </p>
+        </div>
+      </li>
+      <li class="step reveal" data-reveal>
+        <span class="step__num">02</span>
+        <div>
+          <h3>Design</h3>
+          <p>
+            Structure first, then the look. You see the homepage direction early, we settle it
+            together, and the rest of the site follows the decision we already made.
+          </p>
+        </div>
+      </li>
+      <li class="step reveal" data-reveal>
+        <span class="step__num">03</span>
+        <div>
+          <h3>Build</h3>
+          <p>
+            Coded and tested on real phones, not just a resized browser. You get a staging link
+            from week one and can watch it come together.
+          </p>
+        </div>
+      </li>
+      <li class="step reveal" data-reveal>
+        <span class="step__num">04</span>
+        <div>
+          <h3>Launch</h3>
+          <p>
+            Final checks, domain and hosting sorted, analytics connected, and a walkthrough so
+            you can run it yourself. Then I stay reachable.
+          </p>
+        </div>
+      </li>
+    </ol>
+  </div>
+</section>
+
+
+<!-- ============ ABOUT ============ -->
+<section class="section section--alt" id="about">
+  <div class="shell about">
+    <div class="about__media reveal" data-reveal>
+      <!-- TODO: replace this block with
+           <img class="portrait" src="assets/portrait.jpg" alt="Mutshidzi Nemavhulani" /> -->
+      <div class="portrait glass" role="img" aria-label="Portrait placeholder">
+        <span>Your portrait<em>replace in /assets</em></span>
+      </div>
+      <dl class="facts">
+        <div><dt>Based</dt><dd>South Africa</dd></div>
+        <div><dt>Works</dt><dd>Remotely, worldwide</dd></div>
+        <div><dt>Focus</dt><dd>Website design &amp; build</dd></div>
+        <div><dt>Booking</dt><dd>New projects</dd></div>
+      </dl>
+    </div>
+
+    <div class="about__text">
+      <span class="label reveal" data-reveal>05 — Who</span>
+      <h2 class="section__title reveal" data-reveal>
+        I'm early in my career and that is exactly why you'll get my full attention.
+      </h2>
+      <div class="prose reveal" data-reveal data-delay="1">
+        <p>
+          I'm Mutshidzi Nemavhulani. I design websites, and then I build them. I got into this
+          the way a lot of people do — pulling apart sites I liked to work out why they felt
+          better than the ones I didn't, and never really stopping.
+        </p>
+        <p>
+          I don't have a decade of logos to show you. What I have is time, obsession with the
+          details most people skip, and a short enough client list that yours won't be sitting in
+          a queue. You talk to me, not an account manager. Nothing gets outsourced.
+        </p>
+        <p>
+          I care about the boring things that make a site actually work: how fast it loads on a
+          bad connection, whether it reads properly on a five-year-old phone, whether someone
+          using a keyboard can get through it. Craft is mostly just refusing to skip those.
+        </p>
+        <p>
+          Away from the screen it's music, long walks with no destination, and far too much time
+          arguing about typefaces.
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ============ CONTACT ============ -->
+<section class="section contact" id="contact">
+  <div class="shell">
+    <div class="contact__head reveal" data-reveal>
+      <span class="label">06 — Contact</span>
+      <h2 class="contact__title" data-split>Let's build something worth remembering.</h2>
+      <p class="section__note">
+        Tell me what you're working on. I reply to everything within two working days.
+      </p>
+      <a href="mailto:mutshidzinemavhulani@gmail.com" class="mail-link" data-cursor="link">mutshidzinemavhulani@gmail.com</a>
+    </div>
+
+    <!--
+      WHERE ENQUIRIES GO
+      Set FORMSPREE_ID at the top of js/main.js and enquiries are emailed
+      straight to you, without the visitor leaving the page.
+      Until then the form falls back to opening the visitor's mail app with
+      everything pre-filled. See README.md — "Getting enquiries by email".
+    -->
+    <form class="form reveal" data-reveal id="contactForm" method="POST" novalidate>
+      <div class="field">
+        <label for="f-name">Name</label>
+        <input class="glass" id="f-name" name="name" type="text" autocomplete="name" required placeholder="Your name" />
+      </div>
+      <div class="field">
+        <label for="f-email">Email</label>
+        <input class="glass" id="f-email" name="email" type="email" inputmode="email" autocomplete="email" required placeholder="you@company.com" />
+      </div>
+      <div class="field">
+        <label for="f-company">Company <span>(optional)</span></label>
+        <input class="glass" id="f-company" name="company" type="text" autocomplete="organization" placeholder="Company name" />
+      </div>
+      <div class="field">
+        <label for="f-budget">Which plan fits? <span>(see <a href="#pricing">Plans</a>)</span></label>
+        <select class="glass" id="f-budget" name="budget">
+          <option value="">Select a plan</option>
+          <option>Live — R5 000/month (site online, no changes)</option>
+          <option>Active — R7 500/month (4 hours of changes)</option>
+          <option>Partner — R10 000/month (10 hours + new pages)</option>
+          <option>Not sure yet — help me choose</option>
+          <option>Something bigger — shop or booking system</option>
+        </select>
+      </div>
+      <div class="field field--full">
+        <label for="f-message">Project details</label>
+        <textarea class="glass" id="f-message" name="message" rows="5" required placeholder="What are you building, who is it for, and when do you need it live?"></textarea>
+      </div>
+      <!-- spam trap: real people never fill this in, bots usually do -->
+      <input class="honey" type="text" name="_gotcha" tabindex="-1" autocomplete="off" aria-hidden="true" />
+      <input type="hidden" name="_subject" value="New enquiry from your portfolio site" />
+
+      <div class="form__foot field--full">
+        <button type="submit" class="btn btn--primary" id="formSubmit" data-cursor="link">
+          <span class="btn__label">Send enquiry</span>
+          <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 13 13 3M6 3h7v7" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+        <p class="form__status" id="formStatus" role="status" aria-live="polite"></p>
+      </div>
+    </form>
+  </div>
+</section>
+
+
+</main>
+
+<!-- ============ FOOTER ============ -->
+<footer class="footer">
+  <div class="shell footer__inner">
+    <div class="footer__brand">
+      <p class="footer__word">Mutshidzi<br />Nemavhulani</p>
+      <p class="footer__loc">Website designer — South Africa, working remotely.</p>
+    </div>
+
+    <nav class="footer__nav" aria-label="Footer">
+      <div>
+        <h4>Site</h4>
+        <a href="#work" data-cursor="link">Work</a>
+        <a href="#services" data-cursor="link">Services</a>
+        <a href="#pricing" data-cursor="link">Pricing</a>
+        <a href="#process" data-cursor="link">Process</a>
+        <a href="#about" data-cursor="link">About</a>
+      </div>
+      <div>
+        <h4>Contact</h4>
+        <a href="mailto:mutshidzinemavhulani@gmail.com" data-cursor="link">mutshidzinemavhulani@gmail.com</a>
+        <a href="tel:+27834390718" data-cursor="link">+27 83 439 0718</a>
+      </div>
+    </nav>
+  </div>
+
+  <div class="shell footer__bottom">
+    <p>© <span id="year">2026</span> Mutshidzi Nemavhulani. Designed and built by me.</p>
+    <a href="#top" class="to-top" data-cursor="link">
+      Back to top
+      <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 13V3M3.5 7.5 8 3l4.5 4.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </a>
+  </div>
+</footer>
+
+<script src="js/main.js"></script>
+</body>
+</html>
